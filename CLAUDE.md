@@ -1,4 +1,7 @@
-# Hoy te toca
+# Sofía
+
+La herramienta y su asistente se llaman **Sofía** (antes "Hoy te toca"). Carácter: tipo Jarvis, en la constante `SOF` de `public/index.html`.
+En el servidor se conservan los nombres técnicos `hoytetoca` (usuario, carpetas, base, servicio, alias SSH). No renombrarlos.
 
 App personal de un solo usuario: estudio, agenda, tareas, rutinas, dinero, chats, pizarra, mapas y voz.
 Va en un VPS propio con Ubuntu 26.04, 2 GB de RAM, 1 vCPU y 50 GB de disco.

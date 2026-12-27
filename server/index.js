@@ -1,4 +1,4 @@
-// Servidor de "Hoy te toca". Escucha solo en local; nginx pone el HTTPS delante.
+// Servidor de "Sofía". Escucha solo en local; nginx pone el HTTPS delante.
 import http from 'node:http';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
@@ -156,6 +156,6 @@ const server = http.createServer((req, res) => {
 
 await migrate();
 await fsp.mkdir(UP, { recursive: true, mode: 0o700 });
-server.listen(PORT, '127.0.0.1', () => console.log('Hoy te toca en 127.0.0.1:' + server.address().port));
+server.listen(PORT, '127.0.0.1', () => console.log('Sofía en 127.0.0.1:' + server.address().port));
 const stop = () => { hangUp(); server.close(() => pool.end().then(() => process.exit(0))); setTimeout(() => process.exit(0), 5000).unref() };
 process.on('SIGTERM', stop); process.on('SIGINT', stop);

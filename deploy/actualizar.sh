@@ -13,7 +13,7 @@ systemctl enable hoytetoca hoytetoca-copia.timer
 systemctl start hoytetoca-copia.timer
 systemctl restart hoytetoca
 for i in $(seq 1 20); do
-  if curl -fsS http://127.0.0.1:3000/api/health >/dev/null 2>&1; then echo "Hoy te toca está funcionando ($(git rev-parse --short HEAD))"; exit 0; fi
+  if curl -fsS http://127.0.0.1:3000/api/health >/dev/null 2>&1; then echo "Sofía está funcionando ($(git rev-parse --short HEAD))"; exit 0; fi
   sleep 1
 done
 echo "No arrancó. Últimas líneas:"; journalctl -u hoytetoca -n 40 --no-pager; exit 1

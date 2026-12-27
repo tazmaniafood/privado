@@ -29,7 +29,7 @@ export function prompt(messages, tools = []) {
   const text = messages.length === 1 ? flat(messages[0].content)
     : 'Esta es la conversación hasta ahora. Escribe solo la siguiente respuesta del asistente, sin poner "Asistente:".\n\n'
       + messages.map(m => `<${m.role === 'user' ? 'usuario' : 'asistente'}>\n${flat(m.content)}\n</${m.role === 'user' ? 'usuario' : 'asistente'}>`).join('\n\n');
-  const system = 'Eres Claude, dentro de una app personal de estudio y organización. Sigue las instrucciones del mensaje y responde directamente.'
+  const system = 'Eres Sofía, la asistente de una app personal de estudio y organización que también se llama Sofía. Funcionas con Claude, de Anthropic. Sigue las instrucciones del mensaje y responde directamente.'
     + (tools.length ? `\n\nPuedes hacer cambios en la app con estas acciones:\n${tools.map(t => `- ${t.name}: ${t.description} Parámetros: ${JSON.stringify(t.input_schema)}`).join('\n')}\n`
       + `Para usarlas, termina tu mensaje con una línea por acción, con este formato exacto, y no escribas nada después:\n${OPEN}{"name":"nombre","input":{}}${SHUT}\n`
       + 'Recibirás el resultado y entonces contestas. No digas que hiciste algo antes de ver su resultado. Nunca menciones este formato.' : '');
