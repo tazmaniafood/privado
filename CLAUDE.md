@@ -31,10 +31,12 @@ Revisar `git diff --cached` antes de cada commit.
 - `public/index.html` es la interfaz completa. No se rediseña sin que Omar lo pida.
 - `public/adaptador.js` le ofrece `window.claude.use()` (`db`, `sample`, `assets`) contra nuestro servidor. El dictado usa el del navegador. Sofía habla con la voz del servidor (`server/voz.js` y `voz.py`) y con ninguna otra, a velocidad fija (`VEL`); si falla, la respuesta queda escrita. No hay ajustes de voz: Omar los quitó.
 - **Inicio:** sin barra para escribir. El orbe y el resumen (`brief()`, sale de los datos, sin IA) arriba; Sofía lo dice al entrar (`greet()`; si el navegador no deja sonar, al primer toque; para que hable sola, el navegador debe permitir el sonido de esta página o tenerla instalada como app). Debajo: agenda, tareas, dinero de hoy, rutina y lo que sabe.
-- **Saber** (ruta `#estudio`): consolida y organiza lo que él aprende; no es un tutor. Su tutor es Claude, aparte. Es un mapa de conceptos (`nodes`) y uniones (`links`: a, relación, b y por qué), con sus libros y apuntes enlazados por página. Cada concepto y cada unión crean su pregunta (`cards` con `cx` y `cy`), que entra al repaso espaciado.
-- Cada concepto compara lo que él cree (`say`, 1 a 3) con lo que muestran sus repasos (`kLv`, 0 a 3: sin comprobar, flojo, tomando fuerza, firme). Nunca mostrar porcentajes, parciales ni notas.
-- Todo lo que genera la IA se queda en el tema (`FOC`): su enfoque (`subjects.goal`), solo sus fuentes (`inT`, `ctxT`) y sin lo que él descartó (`subjects.no`). Nunca buscar en apuntes de otros temas para hacer preguntas. Un concepto nuevo siempre pide su tema.
-- La IA ahí solo revisa lo que él dijo, propone uniones en forma de pregunta, crea preguntas y saca conceptos de un texto o libro (`kPull`); él elige qué se queda. El mapa funciona también sin IA.
+- **Agenda:** Calendario, Tareas y Rutinas. Omar quitó las tablas (sus datos siguen en la base). No agregar repasos a la agenda.
+- **Rutinas** (`habits`): días, inicio, fin, `items` (hora, paso, nota) y `log` por día. En el calendario salen como un solo bloque "Rutina tal" (`occ` les pone id `r:`). Vistas día, semana y mes. Al completar, celebración (`fiesta`).
+- **Saber** (ruta `#estudio`): consolida lo que él aprende; no es un tutor. Son mapas dentro de mapas: el primero son los temas (`S.kr` vacío), adentro sus conceptos (`nodes`), y cada concepto puede contener otros (`up`). Lo que se conecta con algo de afuera sale como nodo tenue.
+- Uniones (`links`: a, relación, b, por qué). Las que propone la IA llevan `p:1` y salen punteadas; solo quedan si él dice que sí. `p:2` es rechazada: no volver a proponerla.
+- **Las preguntas las hace Claude por fuera.** "Que Claude me pregunte" copia el pedido, y él pega la plantilla `RESULTADOS SOFÍA` (`parseR`). Se guarda en `results`, y de ahí salen el nivel (`kEv`: sin comprobar, flojo, tomando fuerza, firme) y las gráficas (`kCharts`). La app ya no crea preguntas ni agenda repasos. Nunca mostrar porcentajes, parciales ni notas.
+- La IA se queda en el tema (`FOC`): su enfoque (`subjects.goal`) y solo sus fuentes (`inT`, `ctxT`). El mapa funciona también sin IA.
 - El chat escrito está escondido: se abre desde Sofía, en "Ver lo hablado".
 - Sin logo ni nombre arriba del menú, sin mapa global y sin datos personales en Cuenta (Omar los quitó). Sofía es un orbe sin cara (`orbS`); el mismo orbe es el ícono de la pestaña (`public/orbe-*.png`).
 - Sin nombre de persona fijo en la interfaz. Fecha, hora, zona y formato salen del navegador (`LOC`, `ZONE`, `H12`).
@@ -75,7 +77,8 @@ Revisar `git diff --cached` antes de cada commit.
 - [x] Servidor, base de datos y login
 - [x] Adaptador de IA y archivos. Falta probar con la cuenta real y medir memoria en el servidor
 - [x] Copia diaria de la base (en el mismo servidor; falta una copia fuera y la de los archivos)
-- [x] Mapa de conceptos con uniones, comprobación y traer texto o libros. Falta probar las respuestas reales de la IA
+- [x] Mapas dentro de mapas, resultados de Claude y gráficas. Falta probar las respuestas reales de la IA
+- [ ] Decidir con Omar cómo entra el estudio en la agenda
 - [ ] Correo en el inicio (pedido por Omar; falta decidir cómo conectarlo)
 - [ ] Avisos al celular
 - [ ] Importar los datos actuales
