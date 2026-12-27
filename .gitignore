@@ -1,0 +1,17 @@
+# Nunca van al repo (es público)
+.env
+.env.*
+!.env.example
+data/
+backups/
+uploads/
+*.db
+*.db-*
+*.sqlite*
+*.pem
+*.key
+id_*
+*.local.md
+node_modules/
+*.log
+.DS_Store
