@@ -15,7 +15,7 @@ from piper_tts.config import PiperConfig
 D = sys.argv[1]
 # Margen a cada lado de un trozo: con él, el resultado es igual al de la frase entera y no se notan las uniones.
 PAD, SIZES = 14, (28, 56, 110)
-GAIN, NOISE, RHYTHM = 2.4, 0.6, 0.75
+GAIN, NOISE, RHYTHM = 2.4, 0.7, 0.85
 
 o = ort.SessionOptions()
 o.intra_op_num_threads = max(1, (os.cpu_count() or 1) // 2)

@@ -1,6 +1,6 @@
 # Sofía
 
-La herramienta y su asistente se llaman **Sofía** (antes "Hoy te toca"). Carácter: tipo Jarvis, en la constante `SOF` de `public/index.html`.
+La herramienta y su asistente se llaman **Sofía** (antes "Hoy te toca"). Carácter: tipo Jarvis, pero cálida y alegre, en la constante `SOF` de `public/index.html`.
 En el servidor se conservan los nombres técnicos `hoytetoca` (usuario, carpetas, base, servicio, alias SSH). No renombrarlos.
 
 App personal de un solo usuario: estudio, agenda, tareas, rutinas, dinero, chats, pizarra, mapas y voz.
@@ -28,8 +28,11 @@ Revisar `git diff --cached` antes de cada commit.
 - No pedir claves por el chat. Indicar en qué archivo van y las pone Omar.
 
 ## La app
-- `public/index.html` es la interfaz completa. Pantallas, diseño y método no se rediseñan.
+- `public/index.html` es la interfaz completa. No se rediseña sin que Omar lo pida.
 - `public/adaptador.js` le ofrece `window.claude.use()` (`db`, `sample`, `assets`) contra nuestro servidor. El dictado usa el del navegador. Sofía habla con la voz del servidor (`server/voz.js` y `voz.py`) y con ninguna otra, a velocidad fija (`VEL`); si falla, la respuesta queda escrita. No hay ajustes de voz: Omar los quitó.
+- **Inicio:** sin barra para escribir. El orbe y el resumen (`brief()`, sale de los datos, sin IA) arriba; Sofía lo dice al entrar (`greet()`; si el navegador no deja sonar, al primer toque). Debajo: agenda, tareas, dinero de hoy, rutina y lo que sabe.
+- **Saber** (ruta `#estudio`): es conocimiento que él construye, no materias por pasar. Hablar de ideas y temas; nunca de porcentajes, dominio, parciales ni notas. Una idea (`cards`) es suya si la dijo con sus palabras (`mine`) o ya la recordó (`n`); si no, está "por descubrir".
+- El chat escrito está escondido: se abre desde Sofía, en "Ver lo hablado".
 - Sin logo ni nombre arriba del menú, sin mapa global y sin datos personales en Cuenta (Omar los quitó). Sofía es un orbe sin cara (`orbS`); el mismo orbe es el ícono de la pestaña (`public/orbe-*.png`).
 - Sin nombre de persona fijo en la interfaz. Fecha, hora, zona y formato salen del navegador (`LOC`, `ZONE`, `H12`).
 - `server/`: Node sin framework. `index.js` (rutas), `auth.js` (login), `db.js` (PostgreSQL), `cuenta.js` (Claude con la suscripción de Omar, por Claude Code) y `ai.js` (elige el modo; también habla con la API de pago si `IA=api`).
@@ -69,5 +72,6 @@ Revisar `git diff --cached` antes de cada commit.
 - [x] Servidor, base de datos y login
 - [x] Adaptador de IA y archivos. Falta probar con la cuenta real y medir memoria en el servidor
 - [x] Copia diaria de la base (en el mismo servidor; falta una copia fuera y la de los archivos)
+- [ ] Correo en el inicio (pedido por Omar; falta decidir cómo conectarlo)
 - [ ] Avisos al celular
 - [ ] Importar los datos actuales
