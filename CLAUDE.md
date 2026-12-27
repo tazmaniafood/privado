@@ -26,13 +26,38 @@ Revisar `git diff --cached` antes de cada commit.
 
 ## La app
 - `public/index.html` es la interfaz completa. Pantallas, diseño y método no se rediseñan.
-- Hoy depende de `window.claude.use()` para `db`, `sample`, `assets`, `tts` y `dictation`, y carga archivos desde `/_blob/{id}`. El servidor tiene que ofrecer lo mismo con un adaptador.
-- El login que trae vive en el navegador y NO protege. No publicar en internet hasta que el login del servidor esté listo.
+- `public/adaptador.js` le ofrece `window.claude.use()` (`db`, `sample`, `assets`) contra nuestro servidor. Voz y dictado usan los del navegador.
+- `server/`: Node sin framework. `index.js` (rutas), `auth.js` (login), `db.js` (PostgreSQL), `ai.js` (API de Claude).
+- Escucha solo en 127.0.0.1:3000. nginx pone el HTTPS, con certificado para la IP; no hay dominio.
+- La interfaz no contiene datos. Todo lo demás exige sesión en el servidor.
+
+### Rutas
+| Ruta | Uso |
+|---|---|
+| `GET /api/health` | Comprobar que vive. Sin sesión |
+| `POST /api/login` · `POST /api/logout` | Entrar y salir |
+| `GET /api/me` · `POST /api/account` | Usuario y gasto de IA; cambiar usuario o clave |
+| `GET /api/db/{colección}` | Leer una colección |
+| `GET`, `PUT`, `DELETE /api/db/{colección}/{id}` | Un documento |
+| `GET /api/live` | Cambios en vivo entre dispositivos |
+| `POST /api/files` · `DELETE /api/files/{id}` · `GET /_blob/{id}` | Archivos |
+| `POST /api/ai` | Claude, con respuesta en vivo y tope mensual |
+
+## Instalar y actualizar (en el servidor, como root)
+- Las dos cosas: `bash /opt/hoytetoca/deploy/actualizar.sh`
+- nginx: dentro del bloque HTTPS, `include /opt/hoytetoca/deploy/nginx-app.conf;`
+- Clave de Claude y tope de gasto: `/etc/hoytetoca/.env`. La clave la escribe Omar. Después, `systemctl restart hoytetoca`.
+- Usuario y clave de la app: `cd /opt/hoytetoca && sudo -u hoytetoca node server/usuario.js`. Lo ejecuta Omar.
+- Datos y archivos: `/var/lib/hoytetoca`. Copia diaria de la base a las 3:30 en `backups/`.
+- Registros: `journalctl -u hoytetoca`
+
+## Pruebas
+`PGDATABASE=hoytetoca_prueba npm test`. Borran datos: nunca contra la base real.
 
 ## Estado
 - [x] Interfaz
-- [ ] Servidor, base de datos y login
-- [ ] Adaptador de IA, archivos y voz
+- [x] Servidor, base de datos y login
+- [x] Adaptador de IA y archivos
+- [x] Copia diaria de la base (en el mismo servidor; falta una copia fuera y la de los archivos)
 - [ ] Avisos al celular
-- [ ] Copias diarias
 - [ ] Importar los datos actuales

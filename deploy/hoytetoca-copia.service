@@ -1,0 +1,9 @@
+[Unit]
+Description=Copia diaria de la base de datos de Hoy te toca
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=hoytetoca
+UMask=0077
+ExecStart=/bin/bash /opt/hoytetoca/deploy/copia.sh

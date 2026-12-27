@@ -3,7 +3,7 @@
 <title>Hoy te toca</title>
 <meta name="claude:search" content="Panel personal en español para todo el día: estudio por materias con archivos, notas a mano, mapas mentales, tarjetas y repaso espaciado; pizarra global que Claude puede mirar; agenda, tareas, rutinas, dinero, concentración y chats laterales. Se conversa por voz con un círculo animado que representa a la IA. Cielo con sol o luna según la hora, interfaz oscura de cristal. Parecida a Notion, NotebookLM, Anki y GoodNotes juntos.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lib/lexend.css">
 <style>
 :root{color-scheme:dark;--bg:#14161b;--s1:#ffffff0f;--s2:#ffffff1a;--line:#ffffff1f;--well:#0000003d;--gl:#23272fd9;--hi:inset 0 1px 0 #ffffff1f,inset 0 0 0 1px #ffffff12;--ink:#eef0f3;--soft:#aeb4be;--pri:#93b8ff;--on:#17191f;--e:cubic-bezier(.2,0,0,1);--sp:cubic-bezier(.34,1.45,.5,1);--mint:#8fd9b6;--peach:#ffbe98;--rose:#ff9fab;--lila:#cbb5f5}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}html{background:var(--bg)}
@@ -194,7 +194,7 @@ dialog .chips button{min-height:40px}.chips button[aria-pressed=true]{background
 <div id="tx" hidden><div><div class="row" style="justify-content:space-between"><h1 id="xT" style="font-size:22px"></h1><button class="txt" id="xC">Salir</button></div><div class="dts" id="xD"></div><div class="card col" id="xB"></div></div></div>
 <dialog id="uD0" aria-labelledby="uH" style="width:min(520px,calc(100vw - 24px))"><form id="uF" class="col"><h2 id="uH">Tu cuenta</h2><p class="soft sm">Con esto te hablo y organizo tu día a tu medida. Nada de documentos ni números de cuenta.</p>
 <div class="two"><label>Nombre<input id="uN" autocomplete="name"></label><label>Ciudad<input id="uC"></label></div><label>Qué estudias<input id="uE" placeholder="Carrera, semestre, materias"></label><label>En qué trabajas<input id="uW" placeholder="Negocios, proyectos, horarios"></label><div class="two"><label>Te levantas<input type="time" id="uU"></label><label>Te acuestas<input type="time" id="uD"></label></div><label>Qué quieres lograr<textarea id="uG" rows="2"></textarea></label><label>Cómo quieres que te hable<input id="uT" placeholder="Directo, con ejemplos, sin rodeos"></label>
-<details><summary class="soft" style="cursor:pointer">Usuario y clave</summary><div class="two" style="margin-top:10px"><label>Usuario<input id="uL" autocomplete="username" autocapitalize="none"></label><label>Clave nueva<input id="uP" type="password" autocomplete="new-password" placeholder="Déjala vacía si no cambia"></label></div></details><p id="uX" role="alert" style="color:var(--rose)" hidden></p><div class="row"><button class="go">Guardar</button><button type="button" data-x>Cancelar</button><button type="button" id="lockB" class="txt" style="margin-left:auto;color:var(--soft)">Bloquear</button></div></form></dialog>
+<details><summary class="soft" style="cursor:pointer">Usuario y clave</summary><div class="two" style="margin-top:10px"><label>Usuario<input id="uL" autocomplete="username" autocapitalize="none"></label><label>Clave nueva<input id="uP" type="password" autocomplete="new-password" placeholder="Déjala vacía si no cambia"></label></div><label>Clave actual<input id="uK" type="password" autocomplete="current-password" placeholder="Solo si cambias algo de aquí"></label></details><p id="uI" class="soft"></p><p id="uX" role="alert" style="color:var(--rose)" hidden></p><div class="row"><button class="go">Guardar</button><button type="button" data-x>Cancelar</button><button type="button" id="lockB" class="txt" style="margin-left:auto;color:var(--soft)">Bloquear</button></div></form></dialog>
 <style>#qk{width:min(620px,calc(100vw - 20px));padding:10px;margin-bottom:max(20px,env(safe-area-inset-bottom));margin-top:auto;overflow:hidden}#qk .cv form{margin:6px 0 0}#qk .cv textarea{font-size:17px}#qk .ms{max-height:min(52vh,460px)}#qk.q0 .ms,#qk .sg{display:none}#qk[open]{animation:qk .4s var(--sp)}@keyframes qk{from{opacity:0;transform:translateY(60px) scale(.94)}}</style>
 <dialog id="qk" aria-label="Pídeme lo que sea"></dialog>
 <style>
@@ -217,6 +217,7 @@ dialog .chips button{min-height:40px}.chips button[aria-pressed=true]{background
 <dialog id="md" aria-labelledby="mdt"><form id="mdf" class="col"><h2 id="mdt">Nueva materia</h2><label>Nombre<input id="mdn" maxlength="60" placeholder="Cálculo integral"></label><p id="mde" role="alert" style="color:var(--rose)" hidden></p><div class="row"><button class="go">Guardar</button><button type="button" id="mdc">Cancelar</button><button type="button" id="mdd" class="txt" style="color:var(--rose)">Borrar materia</button></div></form></dialog>
 <dialog id="qd" aria-label="Pregunta"><form id="qdf" class="col"><label>Pregunta<textarea id="qq" rows="3"></textarea></label><label>Respuesta<textarea id="qa" rows="5"></textarea></label><div class="row"><button class="go">Guardar</button><button type="button" id="qc">Cancelar</button><button type="button" id="qx" class="txt" style="color:var(--rose)">Borrar</button></div></form></dialog>
 <div id="toast" role="status" hidden><span id="toastT"></span><button id="undo">Deshacer</button></div>
+<script src="/adaptador.js"></script>
 <script>{
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const STEPS=[2,7,16,35,90],WD=['dom','lun','mar','mié','jue','vie','sáb'],COLS=['cards','subjects','days','ideas','events','notes','texts','chats','money','habits','tables','prefs','maps'];
@@ -298,7 +299,7 @@ function rate(r){const id=S.cur,c=data.cards[id];if(!c)return;S.ls=c.subject;S.l
  toast('Vuelve el '+nice(n.due),()=>{S.log.pop();S.again=S.again.filter(i=>i!==id);put('cards',id,old);if(oD)put('days',d,oD);else del('days',d);S.cur=id;S.shown=true;S.chat=[];keep();drawCard()});pick();scrollTo(0,0)}
 
 // tutor
-const errT=e=>e?.code==='images_unavailable'?'Claude no puede ver imágenes en esta vista.':e?.code==='rate_limited'?'Llegaste al límite por ahora. Intenta en un rato.':e?.code==='not_granted'?'Falta tu permiso para usar Claude en esta página.':'No pude responder. Intenta otra vez.';
+const errT=e=>e?.code==='no_key'||e?.code==='bad_key'?'Falta poner bien la clave de Claude en el servidor.':e?.code==='no_credit'?'Se acabó el saldo de Claude. Hay que recargar.':e?.code==='cap'?'Llegaste al tope de gasto de este mes.':e?.code==='images_unavailable'?'Claude no puede ver imágenes en esta vista.':e?.code==='rate_limited'?'Llegaste al límite por ahora. Intenta en un rato.':e?.code==='not_granted'?'Falta tu permiso para usar Claude en esta página.':'No pude responder. Intenta otra vez.';
 function drawChat(){const c=data.cards[S.cur];if(!c)return;const L=$('log');
  L.innerHTML=S.chat.length?S.chat.map(m=>`<p class="${m.role==='user'?'me':/^(Pensando|Preparando uno)…$/.test(m.content)?'wait':''}">${E(m.show||m.content)}</p>`).join(''):`<p>${!sample?'El tutor no está disponible en esta vista.':(c.fails||0)>=2?'Esta la has fallado '+c.fails+' veces. ¿Te la explico de otra forma?':'Si te trabas, pídeme una pista. No te voy a dar la respuesta de una.'}</p>`;L.scrollTop=L.scrollHeight;
  $('chips').innerHTML=(S.shown?['Revisa mi respuesta','Explícamelo de otra forma','Dame uno más fácil']:['Dame una pista','¿Por dónde empiezo?','Dame uno más fácil']).map(x=>`<button data-c="${x}">${x}</button>`).join('');
@@ -778,9 +779,9 @@ pg.onpointerup=pg.onpointercancel=e=>{if(pan?.id===e.pointerId){pan=null;const g
 
 // leer con Claude
 const script=u=>new Promise((y,x)=>{const s=document.createElement('script');s.src=u;s.onload=y;s.onerror=x;document.head.append(s)});
-let pdfP,zipP;const CDN='https://cdnjs.cloudflare.com/ajax/libs/';
-const pdfLib=()=>pdfP??=script(CDN+'pdf.js/3.11.174/pdf.min.js').then(()=>{pdfjsLib.GlobalWorkerOptions.workerSrc=CDN+'pdf.js/3.11.174/pdf.worker.min.js';return pdfjsLib}).catch(e=>{pdfP=null;throw e});
-const zipLib=()=>zipP??=script(CDN+'jszip/3.10.1/jszip.min.js').then(()=>JSZip).catch(e=>{zipP=null;throw e});
+let pdfP,zipP;const CDN='/lib/';
+const pdfLib=()=>pdfP??=script(CDN+'pdf.min.js').then(()=>{pdfjsLib.GlobalWorkerOptions.workerSrc=CDN+'pdf.worker.min.js';return pdfjsLib}).catch(e=>{pdfP=null;throw e});
+const zipLib=()=>zipP??=script(CDN+'jszip.min.js').then(()=>JSZip).catch(e=>{zipP=null;throw e});
 const jpg=c=>new Promise(y=>c.toBlob(y,'image/jpeg',.86));
 async function vision(L,what,on){const lim=await sample?.limits().catch(()=>null);if(!lim?.images)throw{code:'images_unavailable'};const out=[],n=Math.min(4,lim.images.maxCount);
  for(let i=0;i<L.length;i+=n){const B=L.slice(i,i+n);on?.(i,L.length);const im=[];for(const b of B)im.push(await b.get());
@@ -805,32 +806,32 @@ async function addFile(f,SUB){const j={n:f.name,s:'Abriendo…'};jobs.push(j);co
   let g=[],n=0,i=0;const save=()=>{if(g.length)put('texts',id+'-'+i,{note:id,i:i++,parts:g});g=[];n=0};for(const x of P)for(let a=0;a<x.t.length;a+=60000){const t=x.t.slice(a,a+60000);if(n+t.length>70000)save();g.push({p:x.p,t});n+=t.length}save();
   const t=Date.now();put('notes',id,{title:String(meta.title||f.name.replace(/\.[^.]+$/,'')).slice(0,120),subject:SUB,sum:String(meta.sum||'').slice(0,240),grp:String(meta.tema||'').slice(0,50),top:[].concat(meta.temas||[]).map(t=>String(t).slice(0,60)).slice(0,8),text:'',pages,mime:mime||'text/plain',ext:ext==='pdf'?'PDF':asset?'foto':ext,asset,created:t,upd:t});idx=null;
   if(warn){j.s=warn;j.end=true}else jobs=jobs.filter(x=>x!==j)}
- catch(e){j.s=e?.m||(e?.name==='PasswordException'?'Tiene clave. Quítasela y súbelo otra vez.':e?.code==='quota_or_state'?'No queda espacio para archivos.':'No pude abrirlo. Intenta otra vez.');j.end=true}jb();draw()}
+ catch(e){j.s=e?.m||(e?.name==='PasswordException'?'Tiene clave. Quítasela y súbelo otra vez.':e?.code==='quota_or_state'||e?.code==='quota_exceeded'?'No queda espacio para archivos.':'No pude abrirlo. Intenta otra vez.');j.end=true}jb();draw()}
 let fq=Promise.resolve();const addAll=F=>{if(!ready()||!S.sub)return;const n=mats()[S.sub].name;for(const f of F)fq=fq.then(()=>addFile(f,n))};
 $('nUp').onclick=()=>$('nF').click();$('nF').onchange=e=>{addAll([...e.target.files]);e.target.value=''};$('z0').ondragover=e=>{e.preventDefault();$('z0').classList.add('over')};$('z0').ondragleave=()=>$('z0').classList.remove('over');$('z0').ondrop=e=>{e.preventDefault();$('z0').classList.remove('over');addAll([...e.dataTransfer.files])};
 
 // clave
-let lk=null,bad=0;const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
-const hash=async(t,salt)=>hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:200000,salt:new TextEncoder().encode(salt)},await crypto.subtle.importKey('raw',new TextEncoder().encode(t),'PBKDF2',false,['deriveBits']),256));
-const pass=v=>{try{if(v)sessionStorage.hoyin=v;else if(v==='')sessionStorage.removeItem('hoyin');return sessionStorage.hoyin}catch{}};
+let lk=null;
 const unlock=()=>{document.body.classList.remove('locked');$('pw').value='';sig='';draw();drawCard();if(view()==='inicio')sky(1);enter(view()==='estudio'?$(S.sub?'vM':'vL'):$(view()));mv($('nav'),[{opacity:0,transform:'translateX(-24px)'},{}],500)};
-$('av').onclick=()=>{const m=ME();$('uN').value=m.n||'';$('uC').value=m.city||'';$('uE').value=m.st||'';$('uW').value=m.wk||'';$('uU').value=m.up||'07:00';$('uD').value=m.dn||'22:00';$('uG').value=m.goal||'';$('uT').value=m.tone||'';$('uL').value=lk?.u||'';$('uP').value='';$('uX').hidden=true;$('uD0').showModal()};
-$('uF').onsubmit=async e=>{e.preventDefault();const v=i=>$(i).value.trim().slice(0,600),u=v('uL').toLowerCase(),p=$('uP').value;if(p&&p.length<6||!u){$('uX').textContent=u?'La clave nueva necesita al menos 6 caracteres.':'Falta el usuario.';$('uX').hidden=false;return}
- put('prefs','main',{...(data.prefs.main||{}),me:{n:v('uN'),city:v('uC'),st:v('uE'),wk:v('uW'),up:v('uU')||'07:00',dn:v('uD')||'22:00',goal:v('uG'),tone:v('uT')}});if(p||u!==lk.u){const salt=p?hex(crypto.getRandomValues(new Uint8Array(16))):lk.salt,h=p?await hash(p,salt):lk.h;lk={u,salt,h};pass(h);write(()=>db.doc('lock/main').set({...lk}))}$('uP').value='';$('uD0').close();toast(p?'Guardado. Ya cambió tu clave.':'Guardado')};
-$('lockB').onclick=async()=>{$('uD0').close();closeV();MP=null;$('mp').hidden=true;TX=null;$('tx').hidden=true;if(ed)await closeN();if(S.t&&!S.t.paused)pauseT();pass('');document.body.classList.add('locked');$('lm').textContent='Escribe tu usuario y tu clave.';$('us').disabled=$('pw').disabled=$('lb').disabled=false;$('us').focus()};
-const DEF={u:'',salt:'',h:''}; // sin usuario por defecto: el login va en el servidor
-async function gate(){try{const d=await Promise.race([db.doc('lock/main').get(),new Promise((_,n)=>setTimeout(n,6000))]);lk=d.exists?d.data():DEF}catch{lk=DEF}if(pass()===lk.h)return unlock();$('lm').textContent='Escribe tu usuario y tu clave.';$('us').disabled=$('pw').disabled=$('lb').disabled=false;$('us').focus()}
-$('lf').onsubmit=async e=>{e.preventDefault();const t=$('pw').value,u=$('us').value.trim().toLowerCase(),b=$('lb');if(b.disabled)return;b.disabled=true;try{if(lk.h&&await hash(t,lk.salt)===lk.h&&u===lk.u){bad=0;pass(lk.h);unlock()}else{$('pw').value='';$('lm').textContent='Usuario o clave incorrectos.';if(++bad>4)await new Promise(r=>setTimeout(r,10000))}}catch{$('lm').textContent='No se pudo. Intenta otra vez.'}b.disabled=false};
-
-draw();setInterval(tick,500);setInterval(()=>{if(ready()&&!document.querySelector('dialog[open]')&&!$('ql').contains(document.activeElement))draw()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
-(async()=>{
+$('av').onclick=()=>{const m=ME();$('uN').value=m.n||'';$('uC').value=m.city||'';$('uE').value=m.st||'';$('uW').value=m.wk||'';$('uU').value=m.up||'07:00';$('uD').value=m.dn||'22:00';$('uG').value=m.goal||'';$('uT').value=m.tone||'';$('uL').value=lk?.u||'';$('uP').value=$('uK').value='';$('uX').hidden=true;hoy.me().then(m=>{$('uI').textContent=m.ai?`Claude este mes: US$${m.usd.toFixed(2)} de US$${m.cap}`:'Claude todavía no tiene su clave en el servidor.'}).catch(()=>{});$('uD0').showModal()};
+$('uF').onsubmit=async e=>{e.preventDefault();const v=i=>$(i).value.trim().slice(0,600),u=v('uL').toLowerCase(),p=$('uP').value;const bad=m=>{$('uX').textContent=m;$('uX').hidden=false},ch=p||u!==lk.u;if(p&&p.length<10||!u)return bad(u?'La clave nueva necesita al menos 10 caracteres.':'Falta el usuario.');if(ch){if(!$('uK').value)return bad('Escribe tu clave actual para cambiar el usuario o la clave.');try{lk={u:(await hoy.account({user:u,pass:p,current:$('uK').value})).user}}catch(e){return bad(e.code==='bad_login'?'La clave actual no es esa.':e.code==='too_many'?'Demasiados intentos. Espera 15 minutos.':'No se pudo cambiar. Intenta otra vez.')}}
+ put('prefs','main',{...(data.prefs.main||{}),me:{n:v('uN'),city:v('uC'),st:v('uE'),wk:v('uW'),up:v('uU')||'07:00',dn:v('uD')||'22:00',goal:v('uG'),tone:v('uT')}});$('uP').value=$('uK').value='';$('uD0').close();toast(p?'Guardado. Ya cambió tu clave.':'Guardado')};
+$('lockB').onclick=async()=>{$('uD0').close();closeV();MP=null;$('mp').hidden=true;TX=null;$('tx').hidden=true;if(ed)await closeN();if(S.t&&!S.t.paused)pauseT();keep();document.body.classList.add('locked');await chain;await hoy.logout().catch(()=>{});location.reload()};
+const inn=u=>{lk={u};unlock();start()};
+async function gate(){try{return inn((await hoy.me()).user)}catch(e){$('lm').textContent=e.code==='no_session'?'Escribe tu usuario y tu clave.':'No logro llegar al servidor. Revisa tu conexión.'}$('us').disabled=$('pw').disabled=$('lb').disabled=false;$('us').focus()}
+$('lf').onsubmit=async e=>{e.preventDefault();const b=$('lb');if(b.disabled)return;b.disabled=true;try{inn((await hoy.login($('us').value,$('pw').value)).user)}catch(e){$('pw').value='';$('lm').textContent=e.code==='bad_login'?'Usuario o clave incorrectos.':e.code==='too_many'?'Demasiados intentos. Espera 15 minutos.':'No se pudo. Intenta otra vez.'}b.disabled=false};
+let started=false;function start(){if(started)return;started=true;
  const slow=setTimeout(()=>{if(!ready())$('ht').textContent='No logro llegar a tus datos. Sigo intentando.'},10000);
- window.claude?.use('sample').then(s=>{sample=s;if(ready())draw();drawCard()}).catch(()=>{});
- window.claude?.use('tts').then(t=>{tts=t||null}).catch(()=>{tts=null});window.claude?.use('dictation').then(d=>{dic=d||null;if(!d)return;d.onPartial(({text})=>hearP(text));d.onFinal(({text})=>hearF(text));d.onState(({state,reason})=>{if(state==='idle'&&reason&&reason!=='stopped')micEnd()});for(const v of document.querySelectorAll('.cv'))paint2(v.dataset.id,1)}).catch(()=>{});loop();window.claude?.use('assets').then(a=>{assets=a}).catch(()=>{});
- db=await window.claude?.use('db').catch(()=>null);
- if(!db){clearTimeout(slow);$('lm').textContent='No puedo guardar en esta vista. Ábrela en claude.ai con tu sesión iniciada.';return}gate();
  for(const c of COLS)db.collection(c).onSnapshot(s=>{data[c]=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));
   if(!s.metadata.fromCache&&!okd.has(c)){okd.add(c);if(ready()){clearTimeout(slow);if(S.t&&!S.t.paused&&!S.t.up&&Date.now()-S.t.end>6e5){S.t=null;S.cur=null;keep()}if(S.t?.k==='task')$('fo').firstElementChild.innerHTML=blob(3,'var(--pri)');if(S.t?.mode==='focus'&&stu()){data.cards[S.cur]?drawCard():pick()}if(S.nid&&data.notes[S.nid])openN(S.nid)}}if(c==='notes'||c==='texts')idx=null;
   draw()},()=>{toast('Se cortó la conexión con tus datos. Vuelve a abrir la página.');okd.delete(c)});
+}
+
+draw();setInterval(tick,500);setInterval(()=>{if(ready()&&!document.querySelector('dialog[open]')&&!$('ql').contains(document.activeElement))draw()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
+(async()=>{
+ window.claude?.use('sample').then(s=>{sample=s;if(ready())draw();drawCard()}).catch(()=>{});
+ window.claude?.use('tts').then(t=>{tts=t||null}).catch(()=>{tts=null});window.claude?.use('dictation').then(d=>{dic=d||null;if(!d)return;d.onPartial(({text})=>hearP(text));d.onFinal(({text})=>hearF(text));d.onState(({state,reason})=>{if(state==='idle'&&reason&&reason!=='stopped')micEnd()});for(const v of document.querySelectorAll('.cv'))paint2(v.dataset.id,1)}).catch(()=>{});loop();window.claude?.use('assets').then(a=>{assets=a}).catch(()=>{});
+ db=await window.claude?.use('db').catch(()=>null);
+ gate();
 })();
 }</script></body></html>

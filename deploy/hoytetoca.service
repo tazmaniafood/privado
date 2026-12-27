@@ -1,0 +1,29 @@
+[Unit]
+Description=Hoy te toca
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=hoytetoca
+Group=hoytetoca
+WorkingDirectory=/opt/hoytetoca
+EnvironmentFile=/etc/hoytetoca/.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node server/index.js
+Restart=always
+RestartSec=3
+UMask=0077
+MemoryMax=600M
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+ReadWritePaths=/var/lib/hoytetoca
+
+[Install]
+WantedBy=multi-user.target
