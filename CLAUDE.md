@@ -18,7 +18,7 @@ Revisar `git diff --cached` antes de cada commit.
 - Conexión solo por el alias SSH `hoytetoca`. Antes de cualquier comando remoto, comprobar que `hostname` sea el que Omar confirmó. Si no coincide, detenerse.
 
 ## Servidor
-- No instalar ahí Claude Code ni modelos de IA.
+- Claude Code sí va en el servidor (aprobado por Omar), solo como motor de la IA de la app: sin herramientas, sin acceso a archivos ni comandos. No se usa ahí para programar ni administrar. No instalar modelos de IA locales.
 - La app corre con un usuario sin root. SSH solo con llave, y firewall con 22, 80 y 443.
 - Verificar que la llave entra antes de desactivar la contraseña.
 - Preguntar antes de borrar, abrir puertos, cambiar SSH o DNS, o gastar dinero.
@@ -27,7 +27,7 @@ Revisar `git diff --cached` antes de cada commit.
 ## La app
 - `public/index.html` es la interfaz completa. Pantallas, diseño y método no se rediseñan.
 - `public/adaptador.js` le ofrece `window.claude.use()` (`db`, `sample`, `assets`) contra nuestro servidor. Voz y dictado usan los del navegador.
-- `server/`: Node sin framework. `index.js` (rutas), `auth.js` (login), `db.js` (PostgreSQL), `ai.js` (API de Claude).
+- `server/`: Node sin framework. `index.js` (rutas), `auth.js` (login), `db.js` (PostgreSQL), `cuenta.js` (Claude con la suscripción de Omar, por Claude Code) y `ai.js` (elige el modo; también habla con la API de pago si `IA=api`).
 - Escucha solo en 127.0.0.1:3000. nginx pone el HTTPS, con certificado para la IP; no hay dominio.
 - La interfaz no contiene datos. Todo lo demás exige sesión en el servidor.
 
@@ -41,12 +41,14 @@ Revisar `git diff --cached` antes de cada commit.
 | `GET`, `PUT`, `DELETE /api/db/{colección}/{id}` | Un documento |
 | `GET /api/live` | Cambios en vivo entre dispositivos |
 | `POST /api/files` · `DELETE /api/files/{id}` · `GET /_blob/{id}` | Archivos |
-| `POST /api/ai` | Claude, con respuesta en vivo y tope mensual |
+| `POST /api/ai` | Claude, con respuesta en vivo. Una pregunta a la vez en modo cuenta |
 
 ## Instalar y actualizar (en el servidor, como root)
 - Las dos cosas: `bash /opt/hoytetoca/deploy/actualizar.sh`
 - nginx: dentro del bloque HTTPS, `include /opt/hoytetoca/deploy/nginx-app.conf;`
-- Clave de Claude y tope de gasto: `/etc/hoytetoca/.env`. La clave la escribe Omar. Después, `systemctl restart hoytetoca`.
+- Claude Code: `bash /opt/hoytetoca/deploy/claude.sh` lo instala o actualiza.
+- Conectar la cuenta de Claude: `bash /opt/hoytetoca/deploy/conectar-claude.sh`. Lo ejecuta Omar. Se renueva cada año.
+- Configuración: `/etc/hoytetoca/.env`. No mostrarla nunca.
 - Usuario y clave de la app: `cd /opt/hoytetoca && sudo -u hoytetoca node server/usuario.js`. Lo ejecuta Omar.
 - Datos y archivos: `/var/lib/hoytetoca`. Copia diaria de la base a las 3:30 en `backups/`.
 - Registros: `journalctl -u hoytetoca`
@@ -57,7 +59,7 @@ Revisar `git diff --cached` antes de cada commit.
 ## Estado
 - [x] Interfaz
 - [x] Servidor, base de datos y login
-- [x] Adaptador de IA y archivos
+- [x] Adaptador de IA y archivos. Falta probar con la cuenta real y medir memoria en el servidor
 - [x] Copia diaria de la base (en el mismo servidor; falta una copia fuera y la de los archivos)
 - [ ] Avisos al celular
 - [ ] Importar los datos actuales

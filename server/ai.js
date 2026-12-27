@@ -1,5 +1,10 @@
-// Puente con la API de Claude. La clave vive solo en el servidor.
+// Puente con Claude. Las claves viven solo en el servidor.
 import { q } from './db.js';
+import * as cuenta from './cuenta.js';
+
+// IA=cuenta usa la suscripción de Claude; IA=api usa una clave de pago por uso.
+export const mode = () => process.env.IA === 'api' ? 'api' : 'cuenta';
+export const ready = () => !!(mode() === 'api' ? process.env.ANTHROPIC_API_KEY : process.env.CLAUDE_CODE_OAUTH_TOKEN);
 
 const MODELS = {
   quick: process.env.MODELO_RAPIDO || 'claude-haiku-5-5',
@@ -23,9 +28,10 @@ const charge = usd => q(`insert into ai_usage(month, usd, calls) values($1, $2, 
 const fail = (status, code) => { throw Object.assign(new Error(code), { status, code }) };
 
 export async function run(body, res) {
+  if (!Array.isArray(body?.messages) || !body.messages.length) fail(400, 'bad_request');
+  if (mode() === 'cuenta') return cuenta.run(body, MODELS[body.tier === 'quick' ? 'quick' : 'main'], res);
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) fail(503, 'no_key');
-  if (!Array.isArray(body?.messages) || !body.messages.length) fail(400, 'bad_request');
   if (await spent() >= cap()) fail(429, 'cap');
   const model = MODELS[body.tier === 'quick' ? 'quick' : 'main'];
   const ac = new AbortController();

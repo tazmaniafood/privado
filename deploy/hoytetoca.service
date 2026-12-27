@@ -13,7 +13,9 @@ ExecStart=/usr/bin/node server/index.js
 Restart=always
 RestartSec=3
 UMask=0077
-MemoryMax=600M
+# Claude Code corre dentro de este límite; si se pasa, cae la pregunta y no la app.
+MemoryMax=1300M
+OOMPolicy=continue
 NoNewPrivileges=yes
 ProtectSystem=strict
 ProtectHome=yes
@@ -21,7 +23,7 @@ PrivateTmp=yes
 PrivateDevices=yes
 ProtectKernelTunables=yes
 ProtectControlGroups=yes
-RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
 CapabilityBoundingSet=
 ReadWritePaths=/var/lib/hoytetoca
 

@@ -35,7 +35,7 @@ before(async () => {
   db = await import('../server/db.js'); au = await import('../server/auth.js');
   await db.migrate(); await db.q('truncate docs, files, account, sessions, ai_usage');
   await au.setAccount('omar', 'clave-de-prueba');
-  app = spawn(process.execPath, ['server/index.js'], { stdio: 'inherit', env: { ...process.env, PORT, DATA_DIR: dir, ANTHROPIC_API_KEY: 'x', TOPE_USD: '5', ANTHROPIC_URL: 'http://127.0.0.1:' + fake.address().port } });
+  app = spawn(process.execPath, ['server/index.js'], { stdio: 'inherit', env: { ...process.env, PORT, DATA_DIR: dir, IA: 'api', ANTHROPIC_API_KEY: 'x', TOPE_USD: '5', ANTHROPIC_URL: 'http://127.0.0.1:' + fake.address().port } });
   for (let i = 0; i < 50; i++) { try { if ((await fetch(B + '/api/health')).ok) return } catch {} await new Promise(r => setTimeout(r, 100)) }
   throw new Error('no arrancó');
 });

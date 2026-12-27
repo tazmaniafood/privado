@@ -75,7 +75,7 @@ async function handle(req, res) {
   if (!ok) fail(401, 'no_session');
   if (ok === 'renew') res.setHeader('set-cookie', auth.cookie(tk));
 
-  if (p === '/api/me' && m === 'GET') return json(res, { user: await auth.username(), usd: await ai.spent(), cap: ai.cap(), ai: !!process.env.ANTHROPIC_API_KEY });
+  if (p === '/api/me' && m === 'GET') return json(res, { user: await auth.username(), usd: await ai.spent(), cap: ai.cap(), ai: ai.ready(), mode: ai.mode() });
   if (p === '/api/logout' && m === 'POST') { await auth.close(tk); return json(res, {}, 200, { 'set-cookie': auth.cookie('') }) }
   if (p === '/api/account' && m === 'POST') {
     const b = await read(req, 4096), user = String(b?.user || '').trim().toLowerCase(), pw = String(b?.pass || '');
