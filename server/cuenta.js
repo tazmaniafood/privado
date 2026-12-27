@@ -1,6 +1,7 @@
 // Claude con la cuenta de Omar: ejecuta Claude Code sin herramientas, solo para que lea la pregunta y conteste.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
@@ -80,6 +81,8 @@ export async function run(body, model, res) {
         CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1', DISABLE_AUTOUPDATER: '1', CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1', CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: '1',
         ...(process.env.CLAUDE_PRUEBA_URL ? { ANTHROPIC_BASE_URL: process.env.CLAUDE_PRUEBA_URL } : {}) },
     });
+    // La voz y la app van primero.
+    try { os.setPriority(kid.pid, 5) } catch {}
     // Si falta memoria, que caiga esta pregunta y no la app.
     try { fs.writeFileSync(`/proc/${kid.pid}/oom_score_adj`, '700') } catch {}
     const kill = () => { kid.kill('SIGTERM'); setTimeout(() => kid.kill('SIGKILL'), 3000).unref() };

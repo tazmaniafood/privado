@@ -96,11 +96,12 @@ async function handle(req, res) {
   if (p === '/api/voz' && m === 'POST') {
     const b = await read(req, 8192);
     if (typeof b?.text !== 'string') fail(400, 'bad_request');
-    const wav = await voz.say(b.text, b.speed, res);   // sin texto: solo se prepara
-    if (res.destroyed) return;
-    if (!b.text.trim()) return json(res, {});
-    res.writeHead(200, { 'content-type': 'audio/wav', 'content-length': wav.length, 'cache-control': 'no-store' });
-    return res.end(wav);
+    await voz.say(b.text, b.speed, res, pcm => {
+      if (!res.headersSent) res.writeHead(200, { 'content-type': 'application/octet-stream', 'cache-control': 'no-store', 'x-accel-buffering': 'no' });
+      res.write(pcm);
+    });
+    if (!res.headersSent) return json(res, {});
+    return res.end();
   }
 
   let x = p.match(/^\/api\/db\/([a-z]+)(?:\/(.+))?$/s);

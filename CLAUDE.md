@@ -45,7 +45,7 @@ Revisar `git diff --cached` antes de cada commit.
 | `GET`, `PUT`, `DELETE /api/db/{colección}/{id}` | Un documento |
 | `GET /api/live` | Cambios en vivo entre dispositivos |
 | `POST /api/files` · `DELETE /api/files/{id}` · `GET /_blob/{id}` | Archivos |
-| `POST /api/voz` | Convierte una frase en audio. Se apaga sola tras 4 minutos sin uso |
+| `POST /api/voz` | Convierte una frase en audio PCM en vivo (22.050 Hz, mono). Se apaga sola tras 6 minutos sin uso |
 | `POST /api/ai` | Claude, con respuesta en vivo. Una pregunta a la vez en modo cuenta |
 
 ## Instalar y actualizar (en el servidor, como root)
@@ -64,7 +64,7 @@ Revisar `git diff --cached` antes de cada commit.
 
 ## Estado
 - [x] Interfaz, también en celular (revisar cada cambio a 360, 740x360, 820, 1366 y 1920 px)
-- [x] Voz propia (Daniela). Falta medirla en el servidor. Cada equipo guarda su elección y velocidad
+- [x] Voz propia (Daniela), en vivo por trozos; habla mientras llega la respuesta. Las líneas `voz:` del registro dan los tiempos reales. Cada equipo guarda su elección y velocidad
 - [x] Servidor, base de datos y login
 - [x] Adaptador de IA y archivos. Falta probar con la cuenta real y medir memoria en el servidor
 - [x] Copia diaria de la base (en el mismo servidor; falta una copia fuera y la de los archivos)
