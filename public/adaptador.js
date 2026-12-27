@@ -134,6 +134,7 @@
   window.hoy = {
     me: async () => { const r = await (await api('/api/me')).json(); inside = true; return r },
     login: async (user, pass) => { const r = await (await post('/api/login', { user, pass })).json(); inside = true; return r },
+    say: async (text, speed, signal) => (await post('/api/voz', { text, speed }, { signal })).blob(),
     logout: async () => { inside = false; await post('/api/logout', {}) },
     account: async b => (await post('/api/account', b)).json(),
   };

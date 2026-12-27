@@ -21,7 +21,7 @@ Revisar `git diff --cached` antes de cada commit.
 - Conexión solo por el alias SSH `hoytetoca`. Antes de cualquier comando remoto, comprobar que `hostname` sea el que Omar confirmó. Si no coincide, detenerse.
 
 ## Servidor
-- Claude Code sí va en el servidor (aprobado por Omar), solo como motor de la IA de la app: sin herramientas, sin acceso a archivos ni comandos. No se usa ahí para programar ni administrar. No instalar modelos de IA locales.
+- Claude Code sí va en el servidor (aprobado por Omar), solo como motor de la IA de la app: sin herramientas, sin acceso a archivos ni comandos. No se usa ahí para programar ni administrar. No instalar modelos de IA locales, salvo la voz de Sofía (aprobada por Omar): Piper con Daniela, es_AR.
 - La app corre con un usuario sin root. SSH solo con llave, y firewall con 22, 80 y 443.
 - Verificar que la llave entra antes de desactivar la contraseña.
 - Preguntar antes de borrar, abrir puertos, cambiar SSH o DNS, o gastar dinero.
@@ -29,7 +29,7 @@ Revisar `git diff --cached` antes de cada commit.
 
 ## La app
 - `public/index.html` es la interfaz completa. Pantallas, diseño y método no se rediseñan.
-- `public/adaptador.js` le ofrece `window.claude.use()` (`db`, `sample`, `assets`) contra nuestro servidor. Voz y dictado usan los del navegador.
+- `public/adaptador.js` le ofrece `window.claude.use()` (`db`, `sample`, `assets`) contra nuestro servidor. El dictado usa el del navegador. Sofía habla con la voz del servidor (`server/voz.js` y `voz.py`) y, si falla, con la del navegador.
 - Sin nombre de persona fijo en la interfaz. Fecha, hora, zona y formato salen del navegador (`LOC`, `ZONE`, `H12`).
 - `server/`: Node sin framework. `index.js` (rutas), `auth.js` (login), `db.js` (PostgreSQL), `cuenta.js` (Claude con la suscripción de Omar, por Claude Code) y `ai.js` (elige el modo; también habla con la API de pago si `IA=api`).
 - Escucha solo en 127.0.0.1:3000. nginx pone el HTTPS, con certificado para la IP; no hay dominio.
@@ -45,12 +45,14 @@ Revisar `git diff --cached` antes de cada commit.
 | `GET`, `PUT`, `DELETE /api/db/{colección}/{id}` | Un documento |
 | `GET /api/live` | Cambios en vivo entre dispositivos |
 | `POST /api/files` · `DELETE /api/files/{id}` · `GET /_blob/{id}` | Archivos |
+| `POST /api/voz` | Convierte una frase en audio. Se apaga sola tras 4 minutos sin uso |
 | `POST /api/ai` | Claude, con respuesta en vivo. Una pregunta a la vez en modo cuenta |
 
 ## Instalar y actualizar (en el servidor, como root)
 - Las dos cosas: `bash /opt/hoytetoca/deploy/actualizar.sh`
 - nginx: dentro del bloque HTTPS, `include /opt/hoytetoca/deploy/nginx-app.conf;`
 - Claude Code: `bash /opt/hoytetoca/deploy/claude.sh` lo instala o actualiza.
+- Voz: `bash /opt/hoytetoca/deploy/voz.sh` la instala en `/opt/hoytetoca-voz` y mide velocidad y memoria. Voz con licencia CC BY-SA 4.0.
 - Conectar la cuenta de Claude: `bash /opt/hoytetoca/deploy/conectar-claude.sh`. Lo ejecuta Omar. Se renueva cada año.
 - Configuración: `/etc/hoytetoca/.env`. No mostrarla nunca.
 - Usuario y clave de la app: `cd /opt/hoytetoca && sudo -u hoytetoca node server/usuario.js`. Lo ejecuta Omar.
@@ -62,7 +64,7 @@ Revisar `git diff --cached` antes de cada commit.
 
 ## Estado
 - [x] Interfaz, también en celular (revisar cada cambio a 360, 740x360, 820, 1366 y 1920 px)
-- [x] Voz: la del navegador; cada equipo guarda su voz, velocidad y tono
+- [x] Voz propia (Daniela). Falta medirla en el servidor. Cada equipo guarda su elección y velocidad
 - [x] Servidor, base de datos y login
 - [x] Adaptador de IA y archivos. Falta probar con la cuenta real y medir memoria en el servidor
 - [x] Copia diaria de la base (en el mismo servidor; falta una copia fuera y la de los archivos)

@@ -94,3 +94,8 @@ test('cambiar clave cierra las demás sesiones', async () => {
   assert.notEqual(ck, old); assert.equal((await call('/api/me')).status, 200);
   await post('/api/logout', {}); assert.equal((await call('/api/me')).status, 401);
 });
+test('voz propia: exige sesión y avisa si no está instalada', async () => {
+  assert.equal((await post('/api/voz', { text: 'hola' })).status, 401);
+  const r = await post('/api/login', { user: 'omar', pass: 'otra-clave-larga' }); ck = r.headers.get('set-cookie').split(';')[0];
+  const v = await post('/api/voz', { text: 'hola' }); assert.equal(v.status, 503); assert.equal((await v.json()).error, 'no_voice');
+});

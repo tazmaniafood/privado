@@ -9,13 +9,14 @@ import { Transform } from 'node:stream';
 import { COLS, migrate, pool, q } from './db.js';
 import * as auth from './auth.js';
 import * as ai from './ai.js';
+import * as voz from './voz.js';
 
 const PUB = path.resolve(import.meta.dirname, '../public');
 const UP = path.join(process.env.DATA_DIR || '/var/lib/hoytetoca', 'uploads');
 const PORT = Number(process.env.PORT) || 3000;
 const FILE_MAX = 33 * 1048576, DISK_MIN = 2 * 1024 ** 3;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
-const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
+const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data: blob:; worker-src 'self' blob:; media-src 'self' blob: data:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
 
 const fail = (status, code) => { throw Object.assign(new Error(code), { status, code }) };
 const json = (res, o, status = 200, h = {}) => {
@@ -75,7 +76,7 @@ async function handle(req, res) {
   if (!ok) fail(401, 'no_session');
   if (ok === 'renew') res.setHeader('set-cookie', auth.cookie(tk));
 
-  if (p === '/api/me' && m === 'GET') return json(res, { user: await auth.username(), usd: await ai.spent(), cap: ai.cap(), ai: ai.ready(), mode: ai.mode() });
+  if (p === '/api/me' && m === 'GET') return json(res, { user: await auth.username(), usd: await ai.spent(), cap: ai.cap(), ai: ai.ready(), mode: ai.mode(), voice: voz.ready() });
   if (p === '/api/logout' && m === 'POST') { await auth.close(tk); return json(res, {}, 200, { 'set-cookie': auth.cookie('') }) }
   if (p === '/api/account' && m === 'POST') {
     const b = await read(req, 4096), user = String(b?.user || '').trim().toLowerCase(), pw = String(b?.pass || '');
@@ -91,6 +92,16 @@ async function handle(req, res) {
     return;
   }
   if (p === '/api/ai' && m === 'POST') return ai.run(await read(req, 30 * 1048576), res);
+
+  if (p === '/api/voz' && m === 'POST') {
+    const b = await read(req, 8192);
+    if (typeof b?.text !== 'string') fail(400, 'bad_request');
+    const wav = await voz.say(b.text, b.speed, res);   // sin texto: solo se prepara
+    if (res.destroyed) return;
+    if (!b.text.trim()) return json(res, {});
+    res.writeHead(200, { 'content-type': 'audio/wav', 'content-length': wav.length, 'cache-control': 'no-store' });
+    return res.end(wav);
+  }
 
   let x = p.match(/^\/api\/db\/([a-z]+)(?:\/(.+))?$/s);
   if (x) {
@@ -157,5 +168,5 @@ const server = http.createServer((req, res) => {
 await migrate();
 await fsp.mkdir(UP, { recursive: true, mode: 0o700 });
 server.listen(PORT, '127.0.0.1', () => console.log('Sofía en 127.0.0.1:' + server.address().port));
-const stop = () => { hangUp(); server.close(() => pool.end().then(() => process.exit(0))); setTimeout(() => process.exit(0), 5000).unref() };
+const stop = () => { hangUp(); voz.stop(); server.close(() => pool.end().then(() => process.exit(0))); setTimeout(() => process.exit(0), 5000).unref() };
 process.on('SIGTERM', stop); process.on('SIGINT', stop);
