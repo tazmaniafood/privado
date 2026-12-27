@@ -30,6 +30,7 @@ Revisar `git diff --cached` antes de cada commit.
 ## La app
 - `public/index.html` es la interfaz completa. Pantallas, diseño y método no se rediseñan.
 - `public/adaptador.js` le ofrece `window.claude.use()` (`db`, `sample`, `assets`) contra nuestro servidor. El dictado usa el del navegador. Sofía habla con la voz del servidor (`server/voz.js` y `voz.py`) y, si falla, con la del navegador.
+- Sin logo ni nombre arriba del menú, sin mapa global y sin datos personales en Cuenta (Omar los quitó). Sofía es un orbe sin cara (`orbS`); el mismo orbe es el ícono de la pestaña (`public/orbe-*.png`).
 - Sin nombre de persona fijo en la interfaz. Fecha, hora, zona y formato salen del navegador (`LOC`, `ZONE`, `H12`).
 - `server/`: Node sin framework. `index.js` (rutas), `auth.js` (login), `db.js` (PostgreSQL), `cuenta.js` (Claude con la suscripción de Omar, por Claude Code) y `ai.js` (elige el modo; también habla con la API de pago si `IA=api`).
 - Escucha solo en 127.0.0.1:3000. nginx pone el HTTPS, con certificado para la IP; no hay dominio.
