@@ -2,7 +2,7 @@
 import pg from 'pg';
 
 export const COLS = new Set(['cards', 'subjects', 'days', 'ideas', 'events', 'notes', 'texts', 'chats',
-  'money', 'habits', 'tables', 'prefs', 'maps', 'ink']);
+  'money', 'habits', 'tables', 'prefs', 'maps', 'nodes', 'links', 'ink']);
 
 export const pool = new pg.Pool({
   host: process.env.PGHOST || '/var/run/postgresql',

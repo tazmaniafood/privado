@@ -30,8 +30,10 @@ Revisar `git diff --cached` antes de cada commit.
 ## La app
 - `public/index.html` es la interfaz completa. No se rediseña sin que Omar lo pida.
 - `public/adaptador.js` le ofrece `window.claude.use()` (`db`, `sample`, `assets`) contra nuestro servidor. El dictado usa el del navegador. Sofía habla con la voz del servidor (`server/voz.js` y `voz.py`) y con ninguna otra, a velocidad fija (`VEL`); si falla, la respuesta queda escrita. No hay ajustes de voz: Omar los quitó.
-- **Inicio:** sin barra para escribir. El orbe y el resumen (`brief()`, sale de los datos, sin IA) arriba; Sofía lo dice al entrar (`greet()`; si el navegador no deja sonar, al primer toque). Debajo: agenda, tareas, dinero de hoy, rutina y lo que sabe.
-- **Saber** (ruta `#estudio`): es conocimiento que él construye, no materias por pasar. Hablar de ideas y temas; nunca de porcentajes, dominio, parciales ni notas. Una idea (`cards`) es suya si la dijo con sus palabras (`mine`) o ya la recordó (`n`); si no, está "por descubrir".
+- **Inicio:** sin barra para escribir. El orbe y el resumen (`brief()`, sale de los datos, sin IA) arriba; Sofía lo dice al entrar (`greet()`; si el navegador no deja sonar, al primer toque; para que hable sola, el navegador debe permitir el sonido de esta página o tenerla instalada como app). Debajo: agenda, tareas, dinero de hoy, rutina y lo que sabe.
+- **Saber** (ruta `#estudio`): consolida y organiza lo que él aprende; no es un tutor. Su tutor es Claude, aparte. Es un mapa de conceptos (`nodes`) y uniones (`links`: a, relación, b y por qué), con sus libros y apuntes enlazados por página. Cada concepto y cada unión crean su pregunta (`cards` con `cx` y `cy`), que entra al repaso espaciado.
+- Cada concepto compara lo que él cree (`say`, 1 a 3) con lo que muestran sus repasos (`kLv`, 0 a 3: sin comprobar, flojo, tomando fuerza, firme). Nunca mostrar porcentajes, parciales ni notas.
+- La IA ahí solo revisa lo que él dijo, propone uniones en forma de pregunta, crea preguntas y saca conceptos de un texto o libro (`kPull`); él elige qué se queda. El mapa funciona también sin IA.
 - El chat escrito está escondido: se abre desde Sofía, en "Ver lo hablado".
 - Sin logo ni nombre arriba del menú, sin mapa global y sin datos personales en Cuenta (Omar los quitó). Sofía es un orbe sin cara (`orbS`); el mismo orbe es el ícono de la pestaña (`public/orbe-*.png`).
 - Sin nombre de persona fijo en la interfaz. Fecha, hora, zona y formato salen del navegador (`LOC`, `ZONE`, `H12`).
@@ -72,6 +74,7 @@ Revisar `git diff --cached` antes de cada commit.
 - [x] Servidor, base de datos y login
 - [x] Adaptador de IA y archivos. Falta probar con la cuenta real y medir memoria en el servidor
 - [x] Copia diaria de la base (en el mismo servidor; falta una copia fuera y la de los archivos)
+- [x] Mapa de conceptos con uniones, comprobación y traer texto o libros. Falta probar las respuestas reales de la IA
 - [ ] Correo en el inicio (pedido por Omar; falta decidir cómo conectarlo)
 - [ ] Avisos al celular
 - [ ] Importar los datos actuales
