@@ -128,8 +128,8 @@
     delete: id => api('/api/files/' + id, { method: 'DELETE' }),
   };
 
-  // Voz y dictado: null hace que la interfaz use los del navegador.
-  const all = { db, sample, assets, tts: null, dictation: null };
+  // Dictado: null hace que la interfaz use el del navegador. La voz va por hoy.say.
+  const all = { db, sample, assets, dictation: null };
   window.claude = { use: async n => all[n] ?? null };
   window.hoy = {
     me: async () => { const r = await (await api('/api/me')).json(); inside = true; return r },

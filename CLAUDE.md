@@ -29,7 +29,7 @@ Revisar `git diff --cached` antes de cada commit.
 
 ## La app
 - `public/index.html` es la interfaz completa. Pantallas, diseño y método no se rediseñan.
-- `public/adaptador.js` le ofrece `window.claude.use()` (`db`, `sample`, `assets`) contra nuestro servidor. El dictado usa el del navegador. Sofía habla con la voz del servidor (`server/voz.js` y `voz.py`) y, si falla, con la del navegador.
+- `public/adaptador.js` le ofrece `window.claude.use()` (`db`, `sample`, `assets`) contra nuestro servidor. El dictado usa el del navegador. Sofía habla con la voz del servidor (`server/voz.js` y `voz.py`) y con ninguna otra, a velocidad fija (`VEL`); si falla, la respuesta queda escrita. No hay ajustes de voz: Omar los quitó.
 - Sin logo ni nombre arriba del menú, sin mapa global y sin datos personales en Cuenta (Omar los quitó). Sofía es un orbe sin cara (`orbS`); el mismo orbe es el ícono de la pestaña (`public/orbe-*.png`).
 - Sin nombre de persona fijo en la interfaz. Fecha, hora, zona y formato salen del navegador (`LOC`, `ZONE`, `H12`).
 - `server/`: Node sin framework. `index.js` (rutas), `auth.js` (login), `db.js` (PostgreSQL), `cuenta.js` (Claude con la suscripción de Omar, por Claude Code) y `ai.js` (elige el modo; también habla con la API de pago si `IA=api`).
@@ -65,7 +65,7 @@ Revisar `git diff --cached` antes de cada commit.
 
 ## Estado
 - [x] Interfaz, también en celular (revisar cada cambio a 360, 740x360, 820, 1366 y 1920 px)
-- [x] Voz propia (Daniela), en vivo por trozos; habla mientras llega la respuesta. Las líneas `voz:` del registro dan los tiempos reales. Cada equipo guarda su elección y velocidad
+- [x] Voz propia (Daniela), en vivo por trozos; habla mientras llega la respuesta. Las líneas `voz:` del registro dan los tiempos reales.
 - [x] Servidor, base de datos y login
 - [x] Adaptador de IA y archivos. Falta probar con la cuenta real y medir memoria en el servidor
 - [x] Copia diaria de la base (en el mismo servidor; falta una copia fuera y la de los archivos)

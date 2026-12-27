@@ -193,8 +193,7 @@ dialog .chips button{min-height:40px}.chips button[aria-pressed=true]{background
 <div id="fo" hidden><div class="bk"></div><div><p class="soft" id="fk"></p><svg class="rg" viewBox="0 0 240 240" role="img" aria-label="Tiempo"><circle cx="120" cy="120" r="108" fill="none" stroke="var(--s2)" stroke-width="10"/><circle id="fr" cx="120" cy="120" r="108" fill="none" stroke="var(--pri)" stroke-width="10" stroke-linecap="round" stroke-dasharray="678.600" transform="rotate(-90 120 120)"/><text id="fc" x="120" y="138"></text></svg><h1 id="fn"></h1><div class="row" style="justify-content:center"><button id="fp">Pausar</button><button id="fd1" class="go">Ya lo terminé</button><button id="fs">Parar</button></div><div class="row" style="justify-content:center"><button class="txt" id="fm">Minimizar</button><button class="txt" id="fch">Hablar con Sofía</button></div></div></div>
 <div id="tx" hidden><div><div class="row" style="justify-content:space-between"><h1 id="xT" style="font-size:22px"></h1><button class="txt" id="xC">Salir</button></div><div class="dts" id="xD"></div><div class="card col" id="xB"></div></div></div>
 <dialog id="uD0" aria-labelledby="uH" style="width:min(520px,calc(100vw - 24px))"><form id="uF" class="col"><h2 id="uH">Cuenta</h2>
-<label>Voz de Sofía en este equipo<select id="uV"></select></label><div class="two"><label>Velocidad<input type="range" id="uV1" min="0.7" max="1.5" step="0.05"></label><label>Tono<input type="range" id="uV2" min="0.5" max="1.5" step="0.05"></label></div><button type="button" id="uV3">Probar voz</button>
-<details><summary class="soft" style="cursor:pointer">Usuario y clave</summary><div class="two" style="margin-top:10px"><label>Usuario<input id="uL" autocomplete="username" autocapitalize="none"></label><label>Clave nueva<input id="uP" type="password" autocomplete="new-password" placeholder="Déjala vacía si no cambia"></label></div><label>Clave actual<input id="uK" type="password" autocomplete="current-password" placeholder="Solo si cambias algo de aquí"></label></details><p id="uI" class="soft"></p><p id="uX" role="alert" style="color:var(--rose)" hidden></p><div class="row"><button class="go">Guardar</button><button type="button" data-x>Cancelar</button><button type="button" id="lockB" class="txt" style="margin-left:auto;color:var(--soft)">Bloquear</button></div></form></dialog>
+<div class="two"><label>Usuario<input id="uL" autocomplete="username" autocapitalize="none"></label><label>Clave nueva<input id="uP" type="password" autocomplete="new-password" placeholder="Déjala vacía si no cambia"></label></div><label>Clave actual<input id="uK" type="password" autocomplete="current-password" placeholder="Solo si cambias algo de aquí"></label><p id="uI" class="soft"></p><p id="uX" role="alert" style="color:var(--rose)" hidden></p><div class="row"><button class="go">Guardar</button><button type="button" data-x>Cancelar</button><button type="button" id="lockB" class="txt" style="margin-left:auto;color:var(--soft)">Bloquear</button></div></form></dialog>
 <style>#qk{width:min(620px,calc(100vw - 20px));padding:10px;margin-bottom:max(20px,env(safe-area-inset-bottom));margin-top:auto;overflow:hidden}#qk .cv form{margin:6px 0 0}#qk .cv textarea{font-size:17px}#qk .ms{max-height:min(52vh,460px)}#qk.q0 .ms,#qk .sg{display:none}#qk[open]{animation:qk .4s var(--sp)}@keyframes qk{from{opacity:0;transform:translateY(60px) scale(.94)}}</style>
 <dialog id="qk" aria-label="Pídeme lo que sea"></dialog>
 <style>
@@ -223,7 +222,7 @@ dialog .chips button{min-height:40px}.chips button[aria-pressed=true]{background
 @media(pointer:fine){*{scrollbar-width:thin;scrollbar-color:#ffffff2e transparent}}
 .ev:not([hidden]){display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;line-height:17px;padding:4px 8px}.ev span,.ev b{flex:none;display:block}.ev .l1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ev .nt{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}.ev span{opacity:.82}.ev:has(>b.l1){flex-direction:row;gap:6px;padding:2px 8px}.ev>b.l1{flex:none;max-width:100%}.ev>b.l1+span{flex:0 100 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* celular */
-#uV{width:100%}input[type=range]{accent-color:var(--pri);padding:0;border:0;background:none;box-shadow:none}
+
 @media(max-width:820px){
  .fab{gap:8px;transition:transform .3s var(--e),opacity .3s}.fab button{width:46px;height:46px}.fab #fbQ{width:50px;height:50px}#fbQ canvas{width:76px;height:76px}
  body.fs .fab{transform:translateY(180px);opacity:0}
@@ -664,7 +663,7 @@ async function look(){const c=ed;if(!S.eye||!c||!sample||vst!=='idle'||c.seen===
  catch(e){setV('idle');if(e?.code==='rate_limited'||e?.code==='not_granted'){S.eye=false;bar()}$('vs').textContent=errT(e)}}
 
 // voz
-let dic=null,tts,vst='idle',vbuf='',vpar='',vT,vId='general',vRun=0,micTo=null,rcg=null,lang='es',vMic=false;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let dic=null,vst='idle',vbuf='',vpar='',vT,vId='general',vRun=0,micTo=null,rcg=null,lang='es',vMic=false;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const canMic=()=>true;let micT;const AND=/Android/i.test(navigator.userAgent),IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
 const ST2={idle:'Toca el círculo para hablar',listen:'Te escucho',think:'Pensando',talk:'Toca para interrumpirme'};
 function setV(s){vst=s;$('vs').textContent=s==='idle'&&!canMic()?'Escríbeme abajo':ST2[s];$('vb').setAttribute('aria-label',s==='listen'?'Enviar':s==='talk'?'Interrumpir':'Hablar')}
@@ -696,12 +695,11 @@ function micEnd(){if(micTo){micTo.b.classList.remove('on');micTo=null}else if(vs
 function dictTo(t,b){if(micTo){micOff();micTo?.b.classList.remove('on');micTo=null;return}micTo={t,b};b.classList.add('on');micOn().catch(micBad)}
 function hear(){vbuf=vpar='';$('vu').textContent='';micTo=null;setV('listen');$('vs').textContent='Activando el micrófono…';micOn().catch(micBad)}
 async function vSend(){clearTimeout(vT);const q=(vbuf+' '+vpar).trim();vbuf=vpar='';if(!q)return;setV('think');await micOff();vAsk(q)}
-async function vAsk(q){const n=++vRun;setV('think');$('vu').textContent=q;$('va').textContent='';$('vd').textContent='';if(tks[vId]){setV('idle');return}const im=ed?await pageJpg():null;const live=srv()&&S.vm&&!tts;let k=null,sent=0;const feed=(t,all)=>{if(!live||n!==vRun||!S.vm)return;let e=t.length;if(!all){const z=[...t.slice(sent).matchAll(/[.!?…]+["»)]*\s|\n/g)].pop();if(!z)return;e=sent+z.index+z[0].length}if(e<=sent)return;k??=speaker({r:VO.r||1,begin:()=>{if(n===vRun&&vst==='think')setV('talk')}});k.push(t.slice(sent,e));sent=e};
- const m=await say(vId,q,{v:1,img:im,on:t=>{if(n===vRun){$('va').textContent=t;feed(t)}},did:t=>{$('vd').textContent=t}});if(n!==vRun||$('vo').hidden)return;if(!m){k?.stop();return setV('idle')}$('va').textContent=m.c;if(m.er){k?.stop();return setV('idle')}if(!live||!S.vm)return vTalk(m.c,true);feed(m.c,true);if(!k)return vTalk(m.c,true);k.end();await k.done;const x=k.lost;if(n!==vRun)return;if(x){setV('talk');await speakIt(x,()=>n===vRun&&vst==='talk'&&S.vm,{...VO,v:''}).catch(()=>{});if(n!==vRun)return}if(vst!=='talk'&&vst!=='think')return;setV('idle');if(vMic&&!$('vo').hidden)hear()}
+async function vAsk(q){const n=++vRun;setV('think');$('vu').textContent=q;$('va').textContent='';$('vd').textContent='';if(tks[vId]){setV('idle');return}const im=ed?await pageJpg():null;const live=srv()&&S.vm;let k=null,sent=0;const feed=(t,all)=>{if(!live||n!==vRun||!S.vm)return;let e=t.length;if(!all){const z=[...t.slice(sent).matchAll(/[.!?…]+["»)]*\s|\n/g)].pop();if(!z)return;e=sent+z.index+z[0].length}if(e<=sent)return;k??=speaker({begin:()=>{if(n===vRun&&vst==='think')setV('talk')}});k.push(t.slice(sent,e));sent=e};
+ const m=await say(vId,q,{v:1,img:im,on:t=>{if(n===vRun){$('va').textContent=t;feed(t)}},did:t=>{$('vd').textContent=t}});if(n!==vRun||$('vo').hidden)return;if(!m){k?.stop();return setV('idle')}$('va').textContent=m.c;if(m.er){k?.stop();return setV('idle')}if(!live||!S.vm)return vTalk(m.c,true);feed(m.c,true);if(!k)return vTalk(m.c,true);k.end();await k.done;if(n!==vRun)return;if(k.lost)toast('No pude usar mi voz esta vez.');if(vst!=='talk'&&vst!=='think')return;setV('idle');if(vMic&&!$('vo').hidden)hear()}
 const vSay2=t=>{$('vu').textContent='';$('va').textContent=t};
-let VO={},uNow,unl=false,SRV=false;try{VO=JSON.parse(localStorage.hoyvoz||'{}')}catch{}
-// 'srv' es la voz propia del servidor y la preferida; las demás son del navegador. m:1 marca que se eligió conociendo la propia.
-if(!VO.m)VO={...VO,v:'srv'};
+// Sofía tiene una sola voz, la del servidor (Daniela), a una velocidad fija. Si falla, la respuesta queda escrita.
+let SRV=false;const VEL=.9;
 // --- voz propia: audio en vivo, sin huecos entre trozos ni entre frases
 let AC=null,vIn=null,spk=null,acT;const VR=22050;
 function vAudio(){clearTimeout(acT);if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)({sampleRate:VR,latencyHint:'playback'});
@@ -710,10 +708,10 @@ function vAudio(){clearTimeout(acT);if(!AC){AC=new(window.AudioContext||window.w
  if(AC.state!=='running')AC.resume().catch(()=>{});return AC}
 // Se deja abierto un rato: apagar y prender el sonido del equipo se come el inicio de las palabras.
 const vRest=()=>{clearTimeout(acT);acT=setTimeout(()=>AC?.suspend().catch(()=>{}),45000)};
-const srv=(o=VO)=>SRV&&o.v==='srv'&&!!(window.AudioContext||window.webkitAudioContext),warm=()=>{if(srv()&&S.vm){vAudio();hoy.say('',1).catch(()=>{})}};
+const srv=()=>SRV&&!!(window.AudioContext||window.webkitAudioContext),warm=()=>{if(srv()&&S.vm){vAudio();hoy.say('',1).catch(()=>{})}};
 function phrases(t){const F=[];for(const f of t.replace(/\[\d+\]/g,'').match(/[^.!?…\n]+[.!?…]*\s*/g)||[])if(/[\p{L}\p{N}]/u.test(f))for(const g of f.match(/.{1,220}(?:[\s,;:]|$)|.{1,220}/gs)||[]){const l=F.length-1;if(l>0&&(F[l]+g).length<130)F[l]+=g;else F.push(g)}return F}
 // Un turno de voz: se le agrega texto mientras llega y suena seguido.
-function speaker({r=1,begin}={}){spk?.stop();const c=vAudio(),ac=new AbortController(),out=c.createGain(),Q=[],live=new Set();out.connect(vIn);
+function speaker({r=VEL,begin}={}){spk?.stop();const c=vAudio(),ac=new AbortController(),out=c.createGain(),Q=[],live=new Set();out.connect(vIn);
  let t=0,on=false,hold=[],hd=0,ended=false,busy=false,over=false,need=0,said='',fin,left='';const done=new Promise(y=>{fin=y});
  // Velocidad del servidor: segundos de audio por segundo. Si va justo, se guarda un poco antes de empezar.
  let sp=2;try{sp=+localStorage.hoyvozv||2}catch{}
@@ -736,23 +734,9 @@ function speaker({r=1,begin}={}){spk?.stop();const c=vAudio(),ac=new AbortContro
   if(c.state!=='running')setTimeout(()=>c.state==='running'?w():close(x||me.all),900);else w()}
  const me={all:'',lost:'',push(x){if(!x)return;if(over){if(me.lost)me.lost+=x;return}me.all+=x;const F=phrases(x);if(F.length){Q.push(...F);run()}},end(){ended=true;if(!busy&&!Q.length)tail()},stop(){if(over)return;ac.abort();const n=c.currentTime;out.gain.setValueAtTime(1,n);out.gain.linearRampToValueAtTime(0,n+.03);for(const s of live)try{s.stop(n+.04)}catch{}close('')},done};
  return spk=me}
-const canTalk='speechSynthesis'in window,voices=()=>canTalk?speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang)).sort((a,b)=>vS(b)-vS(a)||a.name.localeCompare(b.name)):[];
-const vS=v=>(/natural|online|premium|enhanced|mejorada/i.test(v.name)?4:0)+(v.lang.replace('_','-').toLowerCase()===LOC.toLowerCase()?3:/(MX|US|419)$/i.test(v.lang)?2:0)+(/google/i.test(v.name)?1:0)+(/salom|dalia|paloma|elvira|sabina|helena|laura|paulina|m[oó]nica|marisol|ximena|abril|angelica|ang[eé]lica|female|mujer|google español/i.test(v.name)?6:0);
-function vList(){const V=voices(),e=$('uV');e.innerHTML=(SRV?'<option value="srv">Sofía (Daniela, argentina)</option>':'')+(V.length?V.map(v=>`<option value="${E(v.voiceURI)}">${E(v.name.replace(/^Microsoft /,'').replace(/ Online \(Natural\)/,'').replace(/ - .*/,''))} (${E(v.lang)})</option>`).join(''):SRV?'':'<option value="">Este navegador no tiene voces en español</option>');if(VO.v==='srv'?SRV:V.some(v=>v.voiceURI===VO.v))e.value=VO.v;$('uV1').value=VO.r||1;$('uV2').value=VO.p||1;vTone()}
-const vTone=()=>{$('uV2').closest('label').hidden=$('uV').value==='srv'};$('uV').addEventListener('change',()=>vTone());
-const vNow=()=>({v:$('uV').value,r:+$('uV1').value,p:+$('uV2').value}),vKeep=()=>{const n={...vNow(),m:1};if(!SRV){delete n.m;if(VO.v==='srv')n.v='srv'}if(!n.v)delete n.v;VO=n;try{localStorage.hoyvoz=JSON.stringify(n)}catch{}};
-if(canTalk)speechSynthesis.addEventListener?.('voiceschanged',()=>{if($('uD0').open){const n=vNow();vList();if(n.v==='srv'?SRV:voices().some(v=>v.voiceURI===n.v))$('uV').value=n.v;vTone()}});
-$('uV3').onclick=()=>{hush();speakIt(`Hola. Soy Sofía. ¿Por dónde empezamos?`,()=>$('uD0').open,vNow()).catch(()=>toast('No pude hablar con esa voz. Prueba otra.'))};
-// iPhone solo deja hablar si la primera vez fue con un toque.
-const wake=()=>{if(srv())vAudio();if(IOS&&!unl){unl=true;if(!canTalk)return;const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}};
-async function speakIt(t,on,o=VO){if(canTalk)speechSynthesis.cancel();
- if(srv(o)){const k=speaker({r:o.r||1});k.push(t);k.end();t=await k.done;if(!t||!on())return}
- if(!canTalk)return;const v=voices().find(v=>v.voiceURI===o.v)||voices()[0];
- // Por frases: algunos navegadores se cortan con textos largos.
- for(const f of t.replace(/\[\d+\]/g,'').match(/[^.!?…\n]+[.!?…]*\s*|[.!?…]+/g)||[]){if(!on())return;if(!/[\p{L}\p{N}]/u.test(f))continue;
-  await new Promise((y,x)=>{const u=uNow=new SpeechSynthesisUtterance(f.trim());u.lang=v?.lang||LOC;if(v)u.voice=v;u.rate=o.r||1;u.pitch=o.p||1;const w=setTimeout(()=>{speechSynthesis.cancel();y()},6000+f.length*150);u.onend=()=>{clearTimeout(w);y()};u.onerror=e=>{clearTimeout(w);/interrupted|canceled/.test(e.error)?y():x({code:e.error})};speechSynthesis.speak(u)})}}
-async function vTalk(t,back){const n=vRun;vSay2(t);if(!S.vm){setV('idle');return}setV('talk');try{if(tts)await tts.speak(t.slice(0,2000),{language:'es'});else await speakIt(t,()=>n===vRun&&vst==='talk'&&S.vm)}catch{back=false}if(n!==vRun||vst!=='talk')return;setV('idle');if(back&&vMic&&!$('vo').hidden)hear()}
-const hush=()=>{spk?.stop();tts?.stop().catch(()=>{});if('speechSynthesis'in window)speechSynthesis.cancel()};
+const wake=()=>{if(srv())vAudio()};
+async function vTalk(t,back){const n=vRun;vSay2(t);if(!S.vm){setV('idle');return}setV('talk');if(srv()){const k=speaker();k.push(t);k.end();await k.done;if(n===vRun&&k.lost)toast('No pude usar mi voz esta vez.')}if(n!==vRun||vst!=='talk')return;setV('idle');if(back&&vMic&&!$('vo').hidden)hear()}
+const hush=()=>{spk?.stop()};
 $('vb').onclick=()=>{wake();if(vst==='listen'){vbuf.trim()||vpar?vSend():(micOff(),setV('idle'));return}vRun++;if(vst==='talk'||vst==='think'){hush();tks[vId]?.ac.abort()}if(!canMic()){setV('idle');$('vi').focus();return}vMic=true;hear()};
 const vQ=()=>{$('vq').setAttribute('aria-pressed',!S.vm);$('vq').setAttribute('aria-label',S.vm?'Silenciar a Sofía':'Activar la voz de Sofía')};$('vq').onclick=()=>{S.vm=!S.vm;keep();vQ();if(!S.vm){hush()}};
 $('vf').onsubmit=e=>{e.preventDefault();const q=$('vi').value.trim();if(!q||!ready())return;$('vi').value='';vMic=false;vRun++;hush();clearTimeout(vT);micOff();vst='think';vAsk(q)};$('vi').oninput=()=>{if(vst==='listen'){micOff();setV('idle')}};
@@ -922,9 +906,9 @@ $('nUp').onclick=()=>$('nF').click();$('nF').onchange=e=>{addAll([...e.target.fi
 // clave
 let lk=null;
 const unlock=()=>{document.body.classList.remove('locked');$('pw').value='';sig='';draw();drawCard();if(view()==='inicio')sky(1);enter(view()==='estudio'?$(S.sub?'vM':'vL'):$(view()));mv($('nav'),[{opacity:0,transform:'translateX(-24px)'},{}],500)};
-$('av').onclick=()=>{vList();$('uL').value=lk?.u||'';$('uP').value=$('uK').value='';$('uX').hidden=true;hoy.me().then(m=>{$('uI').textContent=!m.ai?'Sofía todavía no está conectada a Claude en el servidor.':m.mode==='api'?`Claude este mes: US$${m.usd.toFixed(2)} de US$${m.cap}`:'Sofía funciona con tu suscripción de Claude.'}).catch(()=>{});$('uD0').showModal()};
+$('av').onclick=()=>{$('uL').value=lk?.u||'';$('uP').value=$('uK').value='';$('uX').hidden=true;hoy.me().then(m=>{$('uI').textContent=!m.ai?'Sofía todavía no está conectada a Claude en el servidor.':m.mode==='api'?`Claude este mes: US$${m.usd.toFixed(2)} de US$${m.cap}`:'Sofía funciona con tu suscripción de Claude.'}).catch(()=>{});$('uD0').showModal()};
 $('uF').onsubmit=async e=>{e.preventDefault();const v=i=>$(i).value.trim().slice(0,600),u=v('uL').toLowerCase(),p=$('uP').value;const bad=m=>{$('uX').textContent=m;$('uX').hidden=false},ch=p||u!==lk.u;if(p&&p.length<10||!u)return bad(u?'La clave nueva necesita al menos 10 caracteres.':'Falta el usuario.');if(ch){if(!$('uK').value)return bad('Escribe tu clave actual para cambiar el usuario o la clave.');try{lk={u:(await hoy.account({user:u,pass:p,current:$('uK').value})).user}}catch(e){return bad(e.code==='bad_login'?'La clave actual no es esa.':e.code==='too_many'?'Demasiados intentos. Espera 15 minutos.':'No se pudo cambiar. Intenta otra vez.')}}
- $('uP').value=$('uK').value='';vKeep();$('uD0').close();toast(p?'Guardado. Ya cambió tu clave.':'Guardado')};
+ $('uP').value=$('uK').value='';$('uD0').close();toast(p?'Guardado. Ya cambió tu clave.':'Guardado')};
 $('lockB').onclick=async()=>{$('uD0').close();closeV();MP=null;$('mp').hidden=true;TX=null;$('tx').hidden=true;if(ed)await closeN();if(S.t&&!S.t.paused)pauseT();keep();document.body.classList.add('locked');await chain;await hoy.logout().catch(()=>{});location.reload()};
 const inn=u=>{lk={u};unlock();start();hoy.me().then(m=>{SRV=!!m.voice}).catch(()=>{})};
 async function gate(){try{return inn((await hoy.me()).user)}catch(e){$('lm').textContent=e.code==='no_session'?'Escribe tu usuario y tu clave.':'No logro llegar al servidor. Revisa tu conexión.'}$('us').disabled=$('pw').disabled=$('lb').disabled=false;$('us').focus()}
@@ -944,7 +928,7 @@ if(innerWidth>=1330)$('tutC').open=true;
 draw();setInterval(tick,500);setInterval(()=>{if(ready()&&!document.querySelector('dialog[open]')&&!$('ql').contains(document.activeElement))draw()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
 (async()=>{
  window.claude?.use('sample').then(s=>{sample=s;if(ready())draw();drawCard()}).catch(()=>{});
- window.claude?.use('tts').then(t=>{tts=t||null}).catch(()=>{tts=null});window.claude?.use('dictation').then(d=>{dic=d||null;if(!d)return;d.onPartial(({text})=>hearP(text));d.onFinal(({text})=>hearF(text));d.onState(({state,reason})=>{if(state==='idle'&&reason&&reason!=='stopped')micEnd()});for(const v of document.querySelectorAll('.cv'))paint2(v.dataset.id,1)}).catch(()=>{});loop();window.claude?.use('assets').then(a=>{assets=a}).catch(()=>{});
+ window.claude?.use('dictation').then(d=>{dic=d||null;if(!d)return;d.onPartial(({text})=>hearP(text));d.onFinal(({text})=>hearF(text));d.onState(({state,reason})=>{if(state==='idle'&&reason&&reason!=='stopped')micEnd()});for(const v of document.querySelectorAll('.cv'))paint2(v.dataset.id,1)}).catch(()=>{});loop();window.claude?.use('assets').then(a=>{assets=a}).catch(()=>{});
  db=await window.claude?.use('db').catch(()=>null);
  gate();
 })();
