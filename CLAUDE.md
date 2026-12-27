@@ -57,7 +57,8 @@ Revisar `git diff --cached` antes de cada commit.
 `PGDATABASE=hoytetoca_prueba npm test`. Borran datos: nunca contra la base real.
 
 ## Estado
-- [x] Interfaz
+- [x] Interfaz, también en celular (revisar cada cambio a 360, 740x360 y 820 px)
+- [x] Voz: la del navegador; cada equipo guarda su voz, velocidad y tono
 - [x] Servidor, base de datos y login
 - [x] Adaptador de IA y archivos. Falta probar con la cuenta real y medir memoria en el servidor
 - [x] Copia diaria de la base (en el mismo servidor; falta una copia fuera y la de los archivos)

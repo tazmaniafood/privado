@@ -14,7 +14,7 @@ const PUB = path.resolve(import.meta.dirname, '../public');
 const UP = path.join(process.env.DATA_DIR || '/var/lib/hoytetoca', 'uploads');
 const PORT = Number(process.env.PORT) || 3000;
 const FILE_MAX = 33 * 1048576, DISK_MIN = 2 * 1024 ** 3;
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
 
 const fail = (status, code) => { throw Object.assign(new Error(code), { status, code }) };
